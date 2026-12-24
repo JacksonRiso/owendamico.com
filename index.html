@@ -300,6 +300,8 @@ body.dv-open #easybar{display:none}
  document.querySelectorAll('a[href^="#p"]').forEach(a=>{const i=a.getAttribute('href').slice(1);if(/^p\d+$/.test(i)&&!keep.has(i))a.replaceWith(document.createTextNode(a.textContent))});
  document.querySelectorAll('article .grid').forEach(g=>{if(!g.children.length){const l=g.previousElementSibling;if(l&&l.classList.contains('familylabel'))l.remove();g.remove()}});
  document.querySelectorAll('article .block,article .letter').forEach(s=>{if(s.querySelector('h2')&&s.children.length===1)s.remove()});
+ const chooserHref=(f==='k'||f==='w')?'?home=kuper':'?';
+ document.querySelector('.brand').href=chooserHref;
  document.querySelectorAll('a[href="#home"]').forEach(a=>a.setAttribute('href','#'+home));
  document.querySelectorAll('.block h2').forEach(x=>{});
  // map
@@ -318,7 +320,7 @@ body.dv-open #easybar{display:none}
  const b=document.getElementById(home),hd=b.querySelector('.sectionhead');
  hd.querySelector('.eyebrow').textContent='Family tree';
  hd.querySelector('.lead').textContent='Going back one generation at a time from '+D.info[f][2]+'. Tap any name to open that person.';
- const c=document.createElement('a');c.className='changefam';c.href=(f==='k'||f==='w')?'?home=kuper':'?';c.textContent='Choose a different family';b.append(c);
+ const c=document.createElement('a');c.className='changefam';c.href=chooserHref;c.textContent='Choose a different family';b.append(c);
  const y=document.createElement('a');y.className='youlink';y.href='#who';y.innerHTML='Labels are for <span id="youname"></span>. <u>See this as someone else</u>';b.append(y);
 })();
 </script><script>(function(){
