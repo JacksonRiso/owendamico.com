@@ -6,8 +6,10 @@
 <script>
 (function(){
  const root=document.documentElement;
+ const params=new URLSearchParams(location.search);
  root.classList.add('nofam');
- root.classList.toggle('grpkuper',new URLSearchParams(location.search).get('home')==='kuper');
+ root.classList.toggle('grpkuper',params.get('home')==='kuper');
+ root.classList.toggle('family-pending',Boolean(params.get('f')));
 })();
 </script>
 <style>
@@ -241,6 +243,7 @@ body.dv-open #easybar{display:none}
 </style><style id="family-layer">
 #easybar{grid-template-columns:repeat(5,1fr)!important}
 #easybar a,#easybar button{font-size:.82rem;text-align:center;line-height:1.1;padding:0 2px}
+.family-pending:not(.interactive) main{visibility:hidden}
 .nofam #easybar,.nofam header .nav-tools{display:none!important}
 .nofam .bigchoose{margin-top:18px}
 .nofam .bigchoose.four{grid-template-columns:1fr}
